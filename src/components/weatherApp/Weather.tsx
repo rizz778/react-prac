@@ -5,13 +5,13 @@ const UserData = ({ userId }) => {
 
     const [data, setData] = useState([])
     const [error, setError] = useState("")
-
+    const [loading, setLoading] = useState(true)
     useEffect(() => {
 
         async function fetchWeatherData() {
             try {
                 setError("")
-
+                setLoading(true)
                 const response = await fetch(
                     `http://localhost:8000/${userId}`
                 )
@@ -22,16 +22,21 @@ const UserData = ({ userId }) => {
 
                 const result = await response.json()
                 setData(result)
+                setLoading(false)
             }
             catch (error) {
                 setError(error.message)
+                setLoading(false)
             }
         }
 
         fetchWeatherData()
 
-    }, [userId])
+    }, [userId]) // run this hook each time userID changes
 
+    if (loading) {
+        <p>Loading...</p>
+    }
     return (
         <>
             {error && <div>{error}</div>}
