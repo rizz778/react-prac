@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Greetings from './components/Greetings'
+import Todo from './components/todo/Todo'
 function App() {
   const [count, setCount] = useState(0)
   // React application is made up of components
@@ -18,7 +19,7 @@ function App() {
       <button onClick={() => setCount(count + 1)}>
         {count}
       </button>
-      <Greetings />
+      <Todo />
     </>
   )
 }
