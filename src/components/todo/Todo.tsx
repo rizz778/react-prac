@@ -5,6 +5,7 @@ import { useState } from 'react'
 // Add a Todo
 // remove a Todo
 // check a Todo
+// whenever state changes it schedules rerendering of the component
 function Todo() {
     const [todos, setTodo] = useState([])
     const [input, setInput] = useState("")
