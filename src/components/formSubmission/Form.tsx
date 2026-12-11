@@ -1,18 +1,43 @@
 import React, { useState } from 'react'
 const Form = () => {
 
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        password: "",
+        country: ""
+    })
+
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log(email, password)
+        // use api to call for this
+        console.log(form.email, form.password)
+    }
+
+    function handleChange(e) {
+        const { name, value } = e.target
+        setForm(prev => ({
+            ...prev,
+            [name]: value
+        }))
     }
     return (
         <form onSubmit={handleSubmit}>
-            <input value={email} onChange={e => setEmail(e.target.value)} />
-            <input value={password} onChange={e => setPassword(e.target.value)} />
+            <input value={form.email} onChange={(e) => handleChange(e)} />
+            <input value={form.password} onChange={(e) => handleChange(e)} />
             <button type='submit'>Login</button>
+            <select
+                value={form.country}
+                onChange={e => setForm(prev => ({
+                    ...prev,
+                    [country]: e.target.value
+                }))}
+            >
+                <option value="">Select</option>
+                <option value="india">India</option>
+                <option value="usa">USA</option>
+            </select>
         </form>
     )
 }
