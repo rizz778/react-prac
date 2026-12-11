@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Greetings from './components/Greetings'
 import Todo from './components/todo/Todo'
+import Event from './components/eventHandling/Event'
 function App() {
   const [count, setCount] = useState(0)
   // React application is made up of components
@@ -16,10 +17,11 @@ function App() {
   // props are read only state can be updated
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
+      {/* <button onClick={() => setCount(count + 1)}>
         {count}
       </button>
-      <Todo />
+      <Todo /> */}
+      <Event />
     </>
   )
 }
