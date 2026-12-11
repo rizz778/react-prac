@@ -4,6 +4,7 @@ import Greetings from './components/Greetings'
 import Todo from './components/todo/Todo'
 import Form from './components/formSubmission/Form'
 import Event from './components/eventHandling/Event'
+import Lists from './components/lists/Lists'
 function App() {
   const [count, setCount] = useState(0)
   // React application is made up of components
@@ -23,7 +24,8 @@ function App() {
       </button>
       <Todo /> */}
       {/* <Event /> */}
-      <Form />
+      {/* <Form /> */}
+      <Lists />
     </>
   )
 }
