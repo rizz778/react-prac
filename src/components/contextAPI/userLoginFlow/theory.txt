@@ -1,0 +1,6 @@
+we are going to create a login flow to understand contextAPI well
+
+we are going to build a navbar which will be a child component of a dasboard
+
+within navbar we will check if user is logged in or not if it isn't show it a login else show user name
+
