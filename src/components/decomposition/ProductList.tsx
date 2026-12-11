@@ -11,6 +11,15 @@ const ProductList = () => {
     //     {id:3,name:"Tab"}
     // ]
     // use a useEffect hook that fetches product from backend during intial render
+
+    // Now lets say we have products list and clicking on a product card gives us product details right 
+    // so we define that handle click function here and pass that function as a callback to parent child component, so when user clicks the card the parent function executes it
+
+    // Now lets say props to child are same and input hasn't been changed 
+
+    // so we can memoize the function use useCallback and pass it to child component that uses React.memo
+
+    // Avoid rerendering if it causes measurable performance issue
     useEffect(() => {
         async function fetchProducts() {
             try {
