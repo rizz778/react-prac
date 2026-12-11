@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Greetings from './components/Greetings'
 import Todo from './components/todo/Todo'
+import Form from './components/formSubmission/Form'
 import Event from './components/eventHandling/Event'
 function App() {
   const [count, setCount] = useState(0)
@@ -21,7 +22,8 @@ function App() {
         {count}
       </button>
       <Todo /> */}
-      <Event />
+      {/* <Event /> */}
+      <Form />
     </>
   )
 }
